@@ -1,0 +1,29 @@
+{
+  "name": "neuralclear-for-stellar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "NeuralClear for Stellar \u2014 escrow + hash-chained metering + netting + x402 settlement + signed receipts for agent-to-agent micropayments. Stellar testnet demo for Stellar Hacks: Full Orbit.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "demo": "npm run build && node dist/demo.js",
+    "verify-receipt": "npm run build && node dist/verify-receipt.js",
+    "demo:dispute-buyer-gone": "npm run build && node dist/dispute-buyer-gone.js",
+    "demo:dispute-seller-underdelivers": "npm run build && node dist/dispute-seller-underdelivers.js",
+    "test": "npm run build && node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@x402/core": "^2.34.0",
+    "@x402/stellar": "^2.34.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "license": "MIT"
+}
